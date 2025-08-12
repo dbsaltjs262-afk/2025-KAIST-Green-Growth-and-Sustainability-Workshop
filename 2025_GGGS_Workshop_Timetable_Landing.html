@@ -10,9 +10,11 @@
       --bg: #0b1730;          /* deep navy */
       --card: #0f2240;        /* darker card */
       --accent: #44c3a1;      /* green-teal accent */
+      --accent-strong: #2fb995;
       --text: #e9eef7;
       --muted: #a7b3c6;
       --line: rgba(255,255,255,0.12);
+      --focus: rgba(68,195,161,0.45);
     }
     * { box-sizing: border-box; }
     html, body { height: 100%; }
@@ -42,42 +44,45 @@
       backdrop-filter: blur(6px);
     }
     h1 {
-      margin: 0 0 4px 0;
+      margin: 0 0 8px 0;
       font-size: 22px;
       line-height: 1.25;
       letter-spacing: 0.2px;
+      white-space: nowrap;          /* keep single line */
+      overflow: hidden;
+      text-overflow: ellipsis;      /* if too long, trim with ellipsis */
     }
     .subtitle {
       font-size: 14px;
       color: var(--muted);
       margin-bottom: 14px;
     }
-    .section-title {
-      margin-top: 8px;
-      font-size: 12px;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
     p { margin: 8px 0; line-height: 1.6; }
     .cta {
-      margin-top: 14px;
-      display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+      margin-top: 16px;
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
     }
     .btn {
       appearance: none;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,0.06);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 14px;
+      border: none;
+      background: var(--accent);
+      color: #0a1526;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
       text-decoration: none;
-      transition: transform 120ms ease, background 120ms ease, border 120ms ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 24px rgba(47,185,149,0.35);
+      transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+      outline: 3px solid transparent;
     }
-    .btn:hover { transform: translateY(-1px); background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); }
-    .countdown { font-size: 12px; color: var(--muted); }
-    .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(47,185,149,0.45); background: var(--accent-strong); }
+    .btn:focus { outline-color: var(--focus); outline-offset: 2px; }
+    .btn .arrow { font-weight: 900; }
+    .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
     .poster-card { padding: 0; overflow: hidden; }
     .poster {
       display: block;
@@ -86,7 +91,7 @@
       border-radius: 16px;
     }
     .qr {
-      margin-top: 12px;
+      margin-top: 16px;
       display: grid;
       place-items: center;
     }
@@ -102,18 +107,18 @@
       <h1>[2025 KAIST Green Growth & Sustainability Workshop]</h1>
       <div class="subtitle">Timetable & Program Access</div>
 
-      <div class="section-title">Time Table</div>
       <p>Please refer to the detailed timetable for the 2025 KAIST Green Growth and Sustainability Workshop.</p>
       <p>Session and program times are approximate and may be subject to minor adjustments based on the progress of each session and the overall program flow.</p>
 
       <div class="cta">
-        <a class="btn" href="https://docs.google.com/spreadsheets/d/1mU3ZGGWNi9d_GxORhaRLKebM0PnLBF3bbtEj9mtpV0E/edit?gid=259445594#gid=259445594" target="_blank" rel="noopener">Open Timetable Now</a>
-        <span class="countdown" id="cd">Redirecting in 10 seconds…</span>
+        <a class="btn" href="https://docs.google.com/spreadsheets/d/1mU3ZGGWNi9d_GxORhaRLKebM0PnLBF3bbtEj9mtpV0E/edit?gid=259445594#gid=259445594" target="_blank" rel="noopener" aria-label="Open Timetable">
+          <span class="arrow">▶</span> Open Timetable
+        </a>
       </div>
-      <div class="note">You will be redirected automatically. If not, use the button above.</div>
+      <div class="note">Automatic redirection has been disabled. Use the button above to access the timetable.</div>
 
       <div class="qr">
-        <img src="GGGS_Workshop_QR_to_Landing.png" alt="QR code to the landing page" />
+        <img src="GGGS_Workshop_QR_to_Landing.png" alt="QR code to this landing page" />
       </div>
     </main>
 
@@ -121,22 +126,5 @@
       <img class="poster" src="250630_GGGS_워크샵포스터_v3_웹용.jpg" alt="Workshop Poster" />
     </aside>
   </div>
-
-  <script>
-    // 10-second auto-redirect to the Google Sheet
-    var secs = 10;
-    var el = document.getElementById('cd');
-    var timer = setInterval(function() {
-      secs -= 1;
-      if (secs >= 0) {
-        el.textContent = "Redirecting in " + secs + " second" + (secs===1?"":"s") + "…";
-      } else {
-        clearInterval(timer);
-      }
-    }, 1000);
-    setTimeout(function() {
-      window.location.href = "https://docs.google.com/spreadsheets/d/1mU3ZGGWNi9d_GxORhaRLKebM0PnLBF3bbtEj9mtpV0E/edit?gid=259445594#gid=259445594";
-    }, 10000);
-  </script>
 </body>
 </html>
